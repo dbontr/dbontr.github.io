@@ -1,0 +1,25 @@
+{
+  "note": "Hand-listed Work entries (research write-ups from projects.json). LaTeX entries are added automatically from compendium/*/article.tex by tools/build-compendium.mjs into compendium-tex.json.",
+  "subjects": [
+    "Mathematics",
+    "Physics",
+    "Philosophy",
+    "Photography"
+  ],
+  "items": [
+    {
+      "kind": "research",
+      "id": "quantum-pde",
+      "subject": "Physics",
+      "date": "2025-01",
+      "title": "Quantum Algorithms for Multidimensional Partial Differential Equations"
+    },
+    {
+      "kind": "research",
+      "id": "particle-track-reco",
+      "subject": "Physics",
+      "date": "2025-05",
+      "title": "Particle Track Reconstruction"
+    }
+  ]
+}

@@ -1,81 +1,55 @@
-# Design Contract — dbontr.github.io
+# Design contract — dbontr.github.io
 
-## Concept
-**Personal Researcher Site** — a small, multi-page academic website for an individual researcher. It should feel closer to a well-maintained faculty or research-scientist homepage than a portfolio, startup landing page, lab website, or design showcase.
+## Direction
+The site should read like a printed journal or a LaTeX paper. It should not look like a styled book or a design studio's site, nor like a bare web page with blue links.
 
-## Reference principle
-The site takes inspiration from the directness of simple academic personal sites such as `swutw.github.io`: identity first, straightforward navigation, restrained typography, personal context, and research content presented without visual theater. Do not copy another site's distinctive assets or text.
+- **No ornament.** No Roman-numeral openers, § marks outside articles, fleurons, figure labels on decoration, entry numbers, or letterspaced capitals.
+- **Keep only the devices that do a job in a paper.** That means section numbers, abstracts, footnotes, figure captions, booktabs tables and a bibliography.
+- **The content leads.** There is no separate landing page: the site opens on About.
+- **Lead images.** Each entry may have one: `% compendium: image = file` (with `imagealt`, `imagecaption`) for LaTeX essays, and `visual` for research write-ups.
 
-## Information architecture
-1. `index.html` — Home: concise introduction plus a personal portrait.
-2. `publications.html` — Publications.
-3. `research.html` — Research themes and projects with scientific visuals when a public project artifact is available.
-4. `research-item.html?id=...` — JSON-driven research detail view.
-5. `about.html` — Biography, portrait, education, experience, interests, tools, and profiles.
-6. `contact.html` — Primary email, collaboration context, location, and external profiles.
+## Pages
+1. `index.html`: About, and the site's front page. It opens with a `\maketitle`-style block (name; Electrical Engineering, University of Kansas), then the bio, Contact, Education and Publications.
+2. `work.html`: entries newest first, each separated by a hairline rule. The subject filter appears once there is more than one subject.
+3. `entry.html?id=…`: one entry, in a single 40rem column. It has a small "← Work" link, a lead image slightly wider than the text, the title left-aligned beneath it, one meta line, a run-in **Abstract.**, then numbered sections with figures and math in the flow.
 
-The HTML files are intentionally thin page shells. Visible content is rendered from JSON by `assets/js/portfolio-content.js`.
+`about.html`, `lesson.html`, `publications.html`, `contact.html`, `research.html` and `research-item.html` are redirects, so old links keep working.
 
-## JSON content architecture
-- `data/site.json` — shared navigation, site identity, page metadata, headings, home copy, and contact copy.
-- `data/profile.json` — portrait, biography, education, experience, research focus, and skills.
-- `data/publications.json` — papers, posters, awards, venues, and links.
-- `data/projects.json` — research records, detail-page sections, visuals, related publications, and repositories.
-- `data/links.json` — email and external profiles.
+## Type
+- **Computer Modern for everything**, loaded from KaTeX's font files (`KaTeX_Main`) so prose and math are the same face. Code uses `KaTeX_Typewriter`.
+- **Body:** 19px with line height 1.5, justified and hyphenated. Paragraphs are separated by a 1.5em first-line indent, not by space. The first paragraph after a heading is not indented.
+- **Headings follow `article.cls`.**
+  - Title: 1.728em, regular weight.
+  - `\section`: bold, 1.3em, numbered `1  Heading`.
+  - `\subsection`: bold, 1.12em.
+- **amsthm:** a bold label; theorem-like bodies in italic, definitions upright. A proof starts with *Proof.* and ends with □.
+- **Captions** read "Figure n: …". Tables use booktabs rules.
+- Small caps appear only on the running-head name.
 
-Ordinary content updates must not require editing HTML. Adding a publication, research record, profile link, experience entry, or changing page copy should be a JSON-only change.
+## Color
+Grey-green paper and ink, with no link color.
 
-## Control dials
-- Expression: 2/10
-- Motion: 0/10
-- Density: 4/10
-- Interaction complexity: 2/10
+| Role | Value |
+| --- | --- |
+| Paper | `#d9dbd3` |
+| Ink | `#1b1a18` |
+| Secondary (dates, meta, summaries) | `#57524b` |
+| Hairlines | ink at 16% |
+| Figures only | `#2b4f78` (the Bloch vector) |
 
-## Visual language
-- White background.
-- Neutral dark text and restrained muted blue links.
-- Sans-serif typography throughout.
-- Narrow, readable content width with generous but ordinary academic-site whitespace.
-- Thin dividers only where they improve scanning.
-- A personal portrait is appropriate on Home and About.
-- Research visuals must be genuine, public/project-approved artifacts from the work itself: plots, benchmark outputs, screenshots, figures, detector views, or other real outputs.
-- Never publish confidential, embargoed, internal-only, or otherwise non-public research material as a site visual.
-- If no approved public visual exists, show the research item without one rather than fabricating or substituting a decorative graphic.
-- No simulations, glossy renders, dashboards, gradients, glass, fake telemetry, numbered navigation, oversized slogans, AI-generated research graphics, or fabricated scientific imagery.
-- No fabricated metrics, awards, publications, or claims.
-
-## Research pattern
-The Research page is not a repository directory. It is a topical research index. Each entry has a concise summary, a detail view, and an optional real project visual. The detail view can contain an overview, methods, research questions, related publications, and multiple repositories when available. Call these research items, projects, areas, or work — not articles.
-
-## Typography
-- Native system sans-serif stack: San Francisco / Segoe UI / Helvetica / Arial.
-- Name is prominent but normal for an academic homepage.
-- Page titles are modest and functional.
-- Publication and research titles use moderate semibold weights.
-- Body copy is 13–17px with comfortable line height.
+Links are ink-colored, as references are in print. In running text they carry a faint 0.5px underline that darkens on hover. List titles and navigation have no underline until hover.
 
 ## Layout
-- Maximum content width approximately 1040px.
-- Home stays simple and does not contain an Explore/directory section.
-- Research gives real project outputs substantial space when present and remains readable when an item has no image.
-- About pairs a portrait with substantive profile sections.
-- Contact uses its available page space rather than presenting only a short list of links.
-- Responsive layouts stack naturally; the top navigation wraps instead of adding unnecessary UI.
+- Index pages use a 40rem column.
+- Articles are one column. Two columns were tried and looked good, but they need more material than the entries have.
+- Footnotes collect at the end of the article.
 
 ## Motion
-No decorative motion. Native link and scroll behavior only.
+None.
 
-## Accessibility & resilience
-- WCAG 2.2 AA contrast target.
-- Semantic headings, articles, sections, and navigation.
-- `aria-current="page"` identifies the active page.
-- Visible keyboard focus.
-- Research visuals are supplemental; essential meaning remains in text.
-- Mobile typography and spacing preserve reading order and comfortable measure.
+## Content rules
+- Research visuals must be genuine public outputs of the work. Never confidential or fabricated imagery.
+- No invented metrics, awards, publications, dates or claims.
 
-## Performance rules
-- No runtime framework.
-- No external font dependency.
-- No WebGL or continuous render loop.
-- Prefer existing project assets over introducing new visual dependencies.
-- Small HTML shells + CSS + one JSON-rendering JavaScript file.
+## Writing an entry
+See `data/README.md`.

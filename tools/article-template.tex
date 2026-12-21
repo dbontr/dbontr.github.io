@@ -1,0 +1,63 @@
+% Copy this file to compendium/<your-slug>/article.tex and fill it in.
+% The folder name becomes the URL: entry.html?id=<your-slug>.
+% Put images next to it in the same folder and use \includegraphics as usual.
+%
+% compendium: subject = Mathematics
+% compendium: date = 2027-01-15
+% compendium: summary = One sentence shown in the contents list.
+% compendium: image = lead.jpg
+% compendium: imagealt = What the lead image shows
+% compendium: subtitle = Optional line under the title
+% compendium: draft = true
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{ebgaramond}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{Title of the piece}
+\author{Devon Bontrager}
+\date{2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A short abstract. It appears in a box above the article on the site and on the first page of the PDF.
+\end{abstract}
+
+\section{First section}
+
+Body text. Footnotes\footnote{Footnotes become notes in the margin on wide screens.} work as usual, and so does math, inline $e^{i\pi} + 1 = 0$ or displayed:
+\[
+  \int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}.
+\]
+
+\begin{theorem}
+Statements go in theorem-like environments.
+\end{theorem}
+
+\begin{proof}
+Proofs end with a square.
+\end{proof}
+
+% A photograph or figure from this folder:
+% \begin{figure}
+%   \centering
+%   \includegraphics[width=\linewidth]{photo.jpg}
+%   \caption{Caption text.}
+% \end{figure}
+
+\end{document}
