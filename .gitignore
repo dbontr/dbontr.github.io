@@ -1,0 +1,7 @@
+.DS_Store
+compendium/**/*.aux
+compendium/**/*.log
+compendium/**/*.out
+compendium/**/*.fls
+compendium/**/*.fdb_latexmk
+compendium/**/*.synctex.gz

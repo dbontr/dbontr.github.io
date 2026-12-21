@@ -3,8 +3,8 @@
     {
       "key": "email",
       "label": "Email",
-      "url": "devonlbontrager@ku.edu",
-      "detail": "devonlbontrager@ku.edu"
+      "url": "contact@dbontr.com",
+      "detail": "contact@dbontr.com"
     },
     {
       "key": "github",
@@ -23,12 +23,6 @@
       "label": "ORCID",
       "url": "https://orcid.org/0009-0002-5008-4647",
       "detail": "0009-0002-5008-4647"
-    },
-    {
-      "key": "iris-hep",
-      "label": "IRIS-HEP",
-      "url": "https://iris-hep.org/fellows/dbontr.html",
-      "detail": "Fellow profile"
     }
   ]
 }

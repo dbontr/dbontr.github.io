@@ -1,14 +1,26 @@
 # Site content
 
-All visible site content is loaded from JSON. The HTML files are lightweight page shells.
+All visible content comes from JSON in this folder and from LaTeX in `compendium/`. The HTML files are thin shells rendered by `assets/js/site.js`.
 
 ## Files
 
-- `site.json` — global navigation, page titles/descriptions, home copy, section labels, and contact copy.
-- `profile.json` — portrait, biography, education, research and work experience, memberships, certifications, interests, and grouped skills.
-- `publications.json` — publications, papers, posters, awards, and publication links.
-- `projects.json` — research index entries plus the content for each research detail page.
-- `links.json` — email and external profiles used by About and Contact.
+- `site.json`: navigation, page titles and descriptions, home and about copy.
+- `compendium-tex.json`: generated from `compendium/*/article.tex`. Do not edit by hand.
+- `profile.json`: portrait, biography, education, experience, skills.
+- `publications.json`: papers and posters, shown on About as a numbered bibliography.
+- `projects.json`: research write-ups, each shown as a compendium entry.
+- `links.json`: email and profiles, shown on About.
+
+## Write an entry in LaTeX
+
+1. Copy `tools/article-template.tex` to `compendium/<slug>/article.tex`. The folder name becomes the address, `entry.html?id=<slug>`.
+2. Fill in the comment lines at the top (`subject`, `date`, `summary`, optional `subtitle`, and optional `image` with `imagealt` and `imagecaption` for the lead image, a file in the same folder), the `\title`, the abstract and the body. Remove `draft = true` when it is ready.
+3. Put images in the same folder and use `\includegraphics` and `\caption` as usual.
+4. Push to `main`. The *Build compendium* action typesets the PDF, converts the article to HTML with pandoc, and commits `article.html`, `article.pdf` and `compendium-tex.json`. The entry appears a minute or two later.
+
+Entries are listed newest first by `date`. Footnotes collect at the end of the article. Theorem, lemma, proposition, corollary, definition, example and remark environments are styled; define them with `\newtheorem` as in the template.
+
+To build locally instead, install pandoc 3 and run `node tools/build-compendium.mjs`.
 
 ## Add a publication
 
@@ -34,7 +46,7 @@ Use `links.url` instead of `links.doi` for a normal web page, poster, or PDF. Op
 
 ## Add a research item
 
-Every object in `projects.json` appears on `research.html` and automatically gets a detail view at `research-item.html?id=<id>`.
+Add the write-up to `projects.json`, then list it in `compendium.json` with `"kind": "research"`, its `id`, a `subject` and a `date`. It gets a page at `entry.html?id=<id>`.
 
 ```json
 {
@@ -69,16 +81,6 @@ Every object in `projects.json` appears on `research.html` and automatically get
 
 `visual`, `visualAlt`, and `visualCaption` are optional. Research visuals must be genuine public/project-approved artifacts from the work itself, such as plots, benchmark outputs, screenshots, or figures. Never add confidential, embargoed, internal-only, or otherwise non-public material. If no approved public visual exists, omit the visual rather than creating a decorative substitute.
 
-## Change the home page or page copy
+## Change page copy, profile or links
 
-Edit `site.json`. The Home page intentionally has no Explore/directory block; primary navigation lives in the shared header.
-
-## Change portrait, biography, education, experience, or skills
-
-Edit `profile.json`. Research roles use `experience`; non-research roles use `workExperience`. `memberships` and `certifications` are simple string arrays. `skills` is a map of display-group labels to string arrays. `portrait` may be a local asset path or an HTTPS image URL.
-
-## Change contact/profile links
-
-Edit `links.json`. Each item can include `label`, `url`, and an optional short `detail` string.
-
-No HTML editing is required for ordinary content updates.
+Edit `site.json`, `profile.json` or `links.json`. No HTML editing is needed for ordinary updates.

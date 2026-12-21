@@ -1,0 +1,54 @@
+name: Build compendium
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'compendium/**/*.tex'
+      - 'compendium/**/*.png'
+      - 'compendium/**/*.jpg'
+      - 'compendium/**/*.pdf'
+      - 'tools/**'
+      - '.github/workflows/compendium.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compendium
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Typeset PDFs
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: compendium/*/article.tex
+          work_in_root_file_dir: true
+
+      - name: Install pandoc
+        run: |
+          curl -sSL -o pandoc.deb https://github.com/jgm/pandoc/releases/download/3.6.4/pandoc-3.6.4-1-amd64.deb
+          sudo dpkg -i pandoc.deb && rm pandoc.deb
+          pandoc --version | head -1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build HTML
+        run: node tools/build-compendium.mjs
+
+      - name: Commit output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f compendium/*/article.html compendium/*/article.pdf data/compendium-tex.json
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git commit -m "Build compendium"
+          git push
